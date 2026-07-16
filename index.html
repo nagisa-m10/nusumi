@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ぬすみぎき ― 隠れたすごい人を発掘するメディア</title>
+<meta name="description" content="ぬすみぎきは、隠れたすごい人を発掘するWebマガジンです。">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <h1 class="logo"><a href="index.html">ぬすみぎき</a></h1>
+  <button class="menu-toggle" aria-label="メニューを開く" aria-expanded="false"><span></span></button>
+</header>
+
+<nav class="nav-panel" aria-hidden="true">
+  <a href="index.html">ホーム</a>
+  <a href="article.html">記事一覧</a>
+  <a href="#about">このマガジンについて</a>
+</nav>
+
+<main>
+
+  <div class="wrap">
+    <div class="deco-ellipse" style="margin: 0 0 24px;"></div>
+  </div>
+
+  <!-- おすすめの記事 -->
+  <section class="featured-card">
+    <h2>おすすめの記事</h2>
+    <a class="featured-card__body" href="article.html">
+      <div class="featured-card__image">
+        <!-- TODO: 桑原菜穂さんインタビュー写真に差し替え -->
+      </div>
+      <div class="featured-card__text">
+        <p class="eyebrow">第1回</p>
+        <h3>好奇心ファーストの生き方</h3>
+        <p class="byline">-桑原菜穂さん</p>
+      </div>
+    </a>
+    <a class="featured-card__more" href="article.html" aria-label="続きを読む">…</a>
+  </section>
+
+  <div class="deco-dots" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- このマガジンについて -->
+  <section class="about-section" id="about">
+    <div class="about-photos">
+      <div class="ph ph--1"><!-- TODO: 写真1 --></div>
+      <div class="ph ph--2"><!-- TODO: 写真2 --></div>
+      <div class="ph ph--3"><!-- TODO: 写真3 --></div>
+    </div>
+    <div class="about-copy">
+      <h2>このマガジンについて</h2>
+      <p>隠れたすごい人を発掘するメディアです。</p>
+      <a class="tag-chip" href="article.html">男性起業家</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p class="logo">ぬすみぎき</p>
+  <div class="social">
+    <a href="#" aria-label="X（旧Twitter）">
+      <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+    </a>
+    <a href="#" aria-label="Instagram">
+      <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.58.01 4.85.07 1.17.05 1.8.24 2.22.4.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.35 1.05.4 2.22.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.24 1.8-.4 2.22-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.05.35-2.22.4-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.24-2.22-.4a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.35-1.05-.4-2.22C2.21 15.58 2.2 15.2 2.2 12s.01-3.58.07-4.85c.05-1.17.24-1.8.4-2.22.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.05-.35 2.22-.4C8.42 2.21 8.8 2.2 12 2.2zm0 1.8c-3.15 0-3.5.01-4.73.07-.96.04-1.48.2-1.83.34-.46.18-.79.39-1.13.74-.35.34-.56.67-.74 1.13-.14.35-.3.87-.34 1.83C3.21 8.5 3.2 8.85 3.2 12s.01 3.5.07 4.73c.04.96.2 1.48.34 1.83.18.46.39.79.74 1.13.34.35.67.56 1.13.74.35.14.87.3 1.83.34 1.23.06 1.58.07 4.73.07s3.5-.01 4.73-.07c.96-.04 1.48-.2 1.83-.34.46-.18.79-.39 1.13-.74.35-.34.56-.67.74-1.13.14-.35.3-.87.34-1.83.06-1.23.07-1.58.07-4.73s-.01-3.5-.07-4.73c-.04-.96-.2-1.48-.34-1.83a3 3 0 0 0-.74-1.13 3 3 0 0 0-1.13-.74c-.35-.14-.87-.3-1.83-.34C15.5 3.81 15.15 3.8 12 3.8zm0 3.05a5.15 5.15 0 1 1 0 10.3 5.15 5.15 0 0 1 0-10.3zm0 1.8a3.35 3.35 0 1 0 0 6.7 3.35 3.35 0 0 0 0-6.7zm5.35-2a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg>
+    </a>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
