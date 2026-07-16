@@ -1,0 +1,415 @@
+/* ============================================================
+   ぬすみぎき — Figma 1280px キャンバスを絶対配置 + scale で再現
+   レイアウト方針:
+   - .stage は width:1280px 固定。全要素を Figma 座標のまま absolute 配置
+   - 画面幅に応じて JS が .stage 全体を transform:scale で等比縮小する
+   - 要素を flex/grid に作り替えない・個別ブレークポイントを付けない
+   ============================================================ */
+
+:root {
+  --parchment: #f1e5d1;   /* 背景 */
+  --white: #ffffff;       /* 白カード */
+  --cream: #f6f0e5;       /* 吹き出し(質問側) */
+  --green: #b2bd8a;       /* サブグリーン */
+  --brown: #7e6b57;       /* フッター */
+  --band-brown: #7b6565;  /* 水玉の帯 */
+  --maroon: #9d5e5f;      /* 左上の丸 */
+  --mountain: #8ab57f;    /* 山アイコン */
+  --text: #524a40;        /* 本文 */
+  --lead: #595247;        /* リード文 */
+  --sara: #5c8066;        /* 話者: さら */
+  --naho: #bd6b47;        /* 話者: なほ */
+  --yuika: #73738c;       /* 話者: ゆいか */
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--parchment);
+  font-family: 'Noto Sans JP', sans-serif;
+  color: var(--text);
+}
+
+a { color: inherit; text-decoration: none; }
+
+.maru { font-family: 'Zen Maru Gothic', sans-serif; }
+
+/* ---- scale ステージ ---- */
+.stage-outer {
+  width: 100%;
+  overflow: hidden;
+}
+.stage {
+  position: relative;
+  width: 1280px;
+  transform-origin: top left;
+  margin: 0 auto;
+}
+.stage--home { height: 5242px; }
+.stage--article { height: 6374px; }
+
+.abs { position: absolute; }
+
+/* ============================================================
+   共通: ハンバーガー / ナビパネル
+   ============================================================ */
+.hamburger {
+  position: absolute;
+  top: 79px;
+  left: 1183px;
+  width: 48px;
+  height: 48px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  z-index: 40;
+}
+.hamburger span {
+  display: block;
+  width: 36px;
+  height: 3.5px;
+  margin: 0 auto;
+  border-radius: 2px;
+  background: var(--text);
+}
+
+/* ナビパネルは stage の外（非スケール）。上からスライドする全画面パネル */
+.nav-panel {
+  position: fixed;
+  inset: 0;
+  background: var(--parchment);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 48px;
+  transform: translateY(-100%);
+  transition: transform 0.4s ease;
+}
+.nav-panel.open { transform: translateY(0); }
+.nav-panel a {
+  font-family: 'Zen Maru Gothic', sans-serif;
+  font-weight: 700;
+  font-size: 32px;
+  letter-spacing: 0.1em;
+  color: var(--text);
+}
+.nav-close {
+  position: absolute;
+  top: 32px;
+  right: 32px;
+  width: 48px;
+  height: 48px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 40px;
+  line-height: 1;
+  color: var(--text);
+}
+
+/* 写真プレースホルダー */
+.ph {
+  background: linear-gradient(135deg, #cbb98f, #9fae7c);
+}
+
+/* ============================================================
+   home ページ
+   ============================================================ */
+.logo-main {
+  top: 0px; left: 285px;
+  width: 712px; height: 206px;
+  font-weight: 900;
+  font-size: 96px;
+  letter-spacing: 0.12em;
+  line-height: 206px;
+  text-align: center;
+  color: var(--text);
+}
+
+.deco-circle {
+  top: 158px; left: 17px;
+  width: 124px; height: 124px;
+  border-radius: 50%;
+  background: var(--maroon);
+}
+
+/* おすすめの記事カード */
+.featured-card {
+  top: 206px; left: 44px;
+  width: 1192px; height: 503px;
+  background: var(--white);
+  border-radius: 30px;
+  z-index: 10;
+  display: block;
+}
+.featured-card .card-label {
+  position: absolute;
+  top: 39px; left: 44px;
+  font-weight: 700;
+  font-size: 32px;
+  letter-spacing: 0.1em;
+}
+.featured-card .card-img {
+  position: absolute;
+  top: 118px; left: 112px;
+  width: 402px; height: 302px;
+  border-radius: 8px;
+}
+.featured-card .card-text {
+  position: absolute;
+  top: 150px; left: 625px;
+  width: 455px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+.featured-card .card-no { font-size: 32px; font-weight: 500; }
+.featured-card .card-title { font-size: 36px; font-weight: 700; letter-spacing: 0.06em; white-space: nowrap; }
+.featured-card .card-byline { font-size: 24px; font-weight: 500; }
+.featured-card .card-more {
+  position: absolute;
+  top: 420px; left: 580px;
+  width: 60px;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+/* とても面白い記事第一号（デザイン上は帯の下に隠れている） */
+.hidden-note {
+  top: 709px; left: 965px;
+  width: 271px;
+  font-size: 20px;
+  text-align: center;
+  z-index: 1;
+}
+
+/* 水玉の帯: 茶色い丸 135px を -60px 重ねで 17 個並べる */
+.dot-band {
+  top: 682px; left: -27px;
+  display: flex;
+  z-index: 2;
+}
+.dot-band span {
+  flex: none;
+  width: 135px; height: 135px;
+  margin-right: -60px;
+  border-radius: 50%;
+  background: var(--band-brown);
+}
+
+/* 山アイコン */
+.mountain {
+  top: 598px; left: 945px;
+  width: 220px; height: 150px;
+  z-index: 20;
+}
+
+/* このマガジンについて */
+.about-heading {
+  top: 869px; left: 534px;
+  width: 705px;
+  font-weight: 700;
+  font-size: 32px;
+  letter-spacing: 0.1em;
+  text-align: right;
+}
+.about-more {
+  top: 883px; left: 589px;
+  width: 100px;
+  font-size: 48px;
+  font-weight: 700;
+  color: transparent; /* Figma でも帯・背景に埋もれて見えない装飾 */
+  text-align: center;
+}
+.about-box {
+  top: 956px; left: 398px;
+  width: 921px; height: 455px;
+  background: var(--green);
+  border-radius: 40px;
+}
+.about-text {
+  top: 997px; left: 471px;
+  width: 768px;
+  font-size: 24px;
+  letter-spacing: 0.08em;
+  line-height: 2;
+  z-index: 3;
+}
+.photo-1 { top: 1030px; left: 41px;  width: 236px; height: 157px; border-radius: 12px; z-index: 4; }
+.photo-2 { top: 901px;  left: 303px; width: 134px; height: 135px; z-index: 4; }
+.photo-3 { top: 1218px; left: 198px; width: 319px; height: 213px; z-index: 4; }
+
+/* 男性起業家タグ */
+.tag-chip {
+  top: 1634px; left: 41px;
+  width: 320px; height: 188px;
+  background: var(--white);
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 500;
+}
+
+/* フッター */
+.footer-band {
+  left: 0; width: 1280px;
+  background: var(--brown);
+}
+.footer-band--home { top: 4701px; height: 541px; }
+.footer-band--article { top: 6074px; height: 300px; }
+.footer-logo {
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: 0.3em;
+}
+.footer-logo--home {
+  top: 4764px; left: 103px;
+  font-size: 64px;
+}
+.footer-logo--article {
+  top: 6150px; left: 80px;
+  font-size: 44px;
+  font-weight: 500;
+}
+.sns-x { top: 5013px; left: 113px; width: 64px; height: 64px; }
+.sns-ig { top: 5125px; left: 113px; width: 64px; height: 64px; }
+.sns-x svg, .sns-ig svg { width: 100%; height: 100%; fill: var(--white); }
+
+/* ============================================================
+   article ページ
+   ============================================================ */
+.article-header-box {
+  top: 61px; left: 0px;
+  width: 718px; height: 313px;
+  background: var(--green);
+  border-radius: 40px;
+  color: var(--white);
+  padding: 56px 80px 56px 60px;
+}
+.article-header-box .header-eyebrow {
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+}
+.article-header-box .header-title {
+  font-weight: 700;
+  font-size: 60px;
+  letter-spacing: 4px;
+  margin: 18px 0 22px;
+}
+.article-header-box .header-sub {
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.article-header-img {
+  top: 91px; left: 608px;
+  width: 614px; height: 461px;
+  border-radius: 24px;
+  z-index: 5;
+}
+.hamburger--light span { background: var(--white); }
+.deco-circle-article {
+  top: 718px; left: 398px;
+  width: 124px; height: 124px;
+  border-radius: 50%;
+  background: var(--green);
+}
+
+.lead {
+  top: 935px; left: 80px;
+  width: 1120px;
+  font-size: 24px;
+  line-height: 2;
+  letter-spacing: 0;
+  color: var(--lead);
+}
+
+/* Q&A セクション */
+.qa {
+  left: 80px;
+  width: 1120px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.qa-heading {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.qa-heading::before {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 46px;
+  border-radius: 5px;
+  background: var(--brown);
+}
+.qa-heading h2 {
+  font-family: 'Zen Maru Gothic', sans-serif;
+  font-weight: 700;
+  font-size: 34px;
+  letter-spacing: 0.02em;
+  color: #3f3a33;
+}
+.bubble {
+  border-radius: 24px;
+  padding: 28px 36px;
+}
+.bubble--q { background: var(--cream); }
+.bubble--a { background: var(--white); }
+.bubble .speaker {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.speaker--sara { color: var(--sara); }
+.speaker--naho { color: var(--naho); }
+.speaker--yuika { color: var(--yuika); }
+.bubble p:not(.speaker) {
+  font-size: 25px;
+  line-height: 1.85;
+  letter-spacing: 0;
+  color: var(--text);
+}
+
+/* まとめ */
+.matome {
+  top: 5606px; left: 80px;
+  width: 1120px;
+  background: var(--green);
+  border-radius: 40px;
+  padding: 56px 64px;
+  color: var(--white);
+}
+.matome h2 {
+  font-family: 'Zen Maru Gothic', sans-serif;
+  font-weight: 700;
+  font-size: 34px;
+  letter-spacing: 0.04em;
+  margin: 0 0 28px 36px;
+}
+.matome p {
+  font-size: 25px;
+  line-height: 1.9;
+  letter-spacing: 0.015em;
+  margin-left: 36px;
+}
+
+.ghost-note {
+  top: 6015px; left: 72px;
+  font-size: 20px;
+  color: #ded1bb;
+}
